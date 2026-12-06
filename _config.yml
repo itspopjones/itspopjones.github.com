@@ -1,0 +1,30 @@
+title: Its Pop Jones
+description: Libri, film e serie, raccontati senza fretta
+lang: it
+timezone: Europe/Rome
+url: ""        # es. https://tuosito.it
+baseurl: ""    # es. /nome-repo se ospitato su GitHub Pages in una sottocartella
+permalink: /post/:title/
+markdown: kramdown
+
+# Barra in alto
+evento:
+  nome: Natale
+  mese: 12
+  giorno: 25
+avviso: "Presto: l’Avvento di Natale"
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - netlify
+  - netlify.toml

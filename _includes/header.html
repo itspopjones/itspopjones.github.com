@@ -1,0 +1,30 @@
+{% assign home = '/' | relative_url %}
+<div class="util"><div class="wrap"><span>Prossimo evento: <b>{{ site.evento.nome }}</b><em id="cd" data-month="{{ site.evento.mese }}" data-day="{{ site.evento.giorno }}"></em></span><span>{{ site.avviso }}</span></div></div>
+<header id="top">
+  <div class="wrap bar-top">
+    <button class="menu" id="mbtn" aria-expanded="false" aria-controls="drawer"><span class="ham" aria-hidden="true"></span><span class="lbl">Menu</span></button>
+    <div class="brandrow"><a class="brand" href="{{ home }}">{{ site.title }}</a><p class="tag">{{ site.description }}</p></div>
+    <span></span>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true" inert>
+  <div class="dh"><b>{{ site.title }}</b><button class="chip" id="mclose" aria-label="Chiudi il menu">&times;</button></div>
+  <nav id="nav" aria-label="Menu principale">
+    <h4>Leggi</h4>
+    <a href="{{ home }}">Home</a>
+    <a href="{{ '/libri/' | relative_url }}"{% if page.category == 'Libri' and page.layout == 'categoria' %} aria-current="true"{% endif %}>Libri</a>
+    <a href="{{ '/film/' | relative_url }}"{% if page.category == 'Film' and page.layout == 'categoria' %} aria-current="true"{% endif %}>Film</a>
+    <a href="{{ '/serie/' | relative_url }}"{% if page.category == 'Serie' and page.layout == 'categoria' %} aria-current="true"{% endif %}>Serie</a>
+    <h4>Scopri</h4>
+    <a href="{{ home }}#classifiche">Classifiche</a>
+    <a href="{{ home }}#rubriche">Rubriche</a>
+    <a href="{{ home }}#uscite">Uscite</a>
+    <a href="{{ home }}#video">Video</a>
+    <a href="{{ home }}#sondaggio">Sondaggio e quiz</a>
+    <a href="{{ home }}#lettori">Lettori</a>
+    <h4>Il blog</h4>
+    <a href="{{ home }}#about">About Me</a>
+    <a href="{{ home }}#firme">Le firme</a>
+  </nav>
+</aside>

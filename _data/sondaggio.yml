@@ -1,0 +1,10 @@
+domanda: Qual è stata la serie dell'anno?
+opzioni:
+- testo: La stagione che non finisce mai
+  voti: 42
+- testo: Dieci puntate di silenzio
+  voti: 31
+- testo: Il club delle sette e mezza
+  voti: 19
+- testo: Cenere e zucchero
+  voti: 8

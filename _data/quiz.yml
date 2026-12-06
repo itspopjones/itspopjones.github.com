@@ -1,0 +1,24 @@
+- domanda: Chi ha scritto il romanzo 1984?
+  risposte:
+  - George Orwell
+  - Aldous Huxley
+  - Ray Bradbury
+  corretta: 0
+- domanda: Chi ha diretto il film Pulp Fiction?
+  risposte:
+  - Martin Scorsese
+  - Quentin Tarantino
+  - David Fincher
+  corretta: 1
+- domanda: In quale cittadina è ambientata Stranger Things?
+  risposte:
+  - Hawkins
+  - Sunnydale
+  - Twin Peaks
+  corretta: 0
+- domanda: Quale di questi romanzi è di Italo Calvino?
+  risposte:
+  - Il barone rampante
+  - Il nome della rosa
+  - La coscienza di Zeno
+  corretta: 0

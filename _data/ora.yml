@@ -1,0 +1,12 @@
+- tipo: Libro
+  titolo: Il faro di novembre
+  stato: Pagina 142 di 260
+  progresso: 55
+- tipo: Serie
+  titolo: Cenere e zucchero
+  stato: Episodio 4 di 8
+  progresso: 50
+- tipo: Film
+  titolo: Le stanze di vetro
+  stato: Lo guardo sabato sera
+  progresso: 0

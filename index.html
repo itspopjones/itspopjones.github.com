@@ -1,0 +1,93 @@
+---
+layout: default
+---
+{% assign lead = site.posts.first %}
+<section class="hero"><div class="wrap">
+  <div><span class="kick">{{ lead.category }}, {% include data_it.html d=lead.date %}</span><h1>{{ lead.title }}</h1><p>{{ lead.summary }}</p>
+  <a class="btn" href="{{ lead.url | relative_url }}">Leggi la recensione</a><a class="btn ghost" href="#archivio">Tutti i post</a></div>
+  {% include cover.html cover=lead.cover title=lead.title attrs='aria-hidden="true"' %}
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="car-ctl"><h2 class="big">Le copertine del mese</h2><div><button class="chip" id="prev" aria-label="Indietro">&#8592;</button><button class="chip" id="next" aria-label="Avanti">&#8594;</button></div></div>
+  <div class="car" id="car" tabindex="0" aria-label="Carosello copertine">
+    {% for p in site.posts %}<a href="{{ p.url | relative_url }}" aria-label="{{ p.title | escape }}">{% include cover.html cover=p.cover title=p.title %}</a>{% endfor %}
+  </div>
+</div></section>
+
+<section><div class="wrap"><h2 class="sec">Da non perdere</h2><div class="g3">
+  {% for p in site.posts limit:3 offset:1 %}
+  <a class="card" href="{{ p.url | relative_url }}">{% include cover.html cover=p.cover title=p.title %}<span class="c">{{ p.category }}</span><h3>{{ p.title }}</h3><p>{{ p.summary }}</p></a>
+  {% endfor %}
+</div></div></section>
+
+<section class="band" id="archivio"><div class="wrap grid">
+  <div>{% include archivio.html posts=site.posts titolo="Archivio" %}</div>
+  <aside>{% include appena_usciti.html %}</aside>
+</div></section>
+
+<section id="classifiche"><div class="wrap"><h2 class="big">Classifiche di dicembre</h2><div class="g3 top3">
+  {% for s in site.data.classifiche %}<div><h3>{{ s.nome }}</h3><ol>{% for v in s.voci %}<li><span>{{ v.titolo }}<small>{{ v.nota }}</small></span></li>{% endfor %}</ol></div>{% endfor %}
+</div></div></section>
+
+<section class="band" id="rubriche"><div class="wrap"><h2 class="big">Le rubriche</h2><div class="rub">
+  {% for r in site.data.rubriche %}<div><h3>{{ r.nome }}</h3><p>{{ r.testo }}</p></div>{% endfor %}
+</div></div></section>
+
+<section id="uscite"><div class="wrap"><h2 class="big">In uscita questa settimana</h2><table><tbody>
+  {% for o in site.data.uscite %}<tr><td>{{ o.data }}</td><td><b>{{ o.titolo }}</b><span>{{ o.nota }}</span></td><td>{{ o.categoria }}</td></tr>{% endfor %}
+</tbody></table></div></section>
+
+<section class="band" id="adesso"><div class="wrap"><h2 class="big">Sto leggendo e guardando</h2><div class="g3">
+  {% for n in site.data.ora %}<div class="nowc"><span class="c">{{ n.tipo }}</span><h3>{{ n.titolo }}</h3><small>{{ n.stato }}</small><div class="bar"><span style="width:{{ n.progresso }}%"></span></div></div>{% endfor %}
+</div></div></section>
+
+{% assign sc = site.data.scaffale %}
+<section id="scaffale"><div class="wrap"><h2 class="big">Il mio scaffale 2026</h2>
+  <p class="goal"><b>{{ sc.letti }}</b> libri letti su {{ sc.obiettivo }}</p>
+  <div class="bar"><span style="width:{{ sc.letti | times: 100.0 | divided_by: sc.obiettivo }}%"></span></div>
+  <div class="shelf">{% for t in sc.titoli %}{% assign ci = forloop.index0 | modulo: 8 %}{% assign col = site.data.palette[ci] %}{% include cover.html cover=col title=t %}{% endfor %}</div>
+</div></section>
+
+<section class="quote"><div class="wrap"><blockquote>&ldquo;{{ site.data.citazione.testo }}&rdquo;</blockquote><cite>{{ site.data.citazione.autore }}</cite></div></section>
+
+<section class="band" id="verdetti"><div class="wrap"><h2 class="big">Verdetti rapidi</h2><div class="g3">
+  {% for v in site.data.verdetti %}
+  {% case v.giudizio %}{% when "Salta" %}{% assign tc = "k" %}{% when "Da recuperare" %}{% assign tc = "l" %}{% else %}{% assign tc = "" %}{% endcase %}
+  <div class="vd"><span class="tg {{ tc }}">{{ v.giudizio }}</span><h3>{{ v.titolo }}</h3><small>{{ v.tipo }}</small><p>{{ v.testo }}</p></div>
+  {% endfor %}
+</div></div></section>
+
+<section id="video"><div class="wrap"><h2 class="big">I video arrivano presto</h2><div class="vid">
+  {% for v in site.data.video %}<div><h3>{{ v.piattaforma }}</h3><p>{{ v.testo }}</p><em>Prossimamente</em></div>{% endfor %}
+</div></div></section>
+
+<section class="band" id="sondaggio"><div class="wrap two">
+  <div><h2 class="big">Il sondaggio della settimana</h2><p class="qs">{{ site.data.sondaggio.domanda }}</p><div id="poll"></div></div>
+  <div id="quiz"><h2 class="big">Quanto ne sai di pop?</h2><div id="qz"></div></div>
+</div></section>
+
+<section id="firme"><div class="wrap"><h2 class="big">Le firme</h2><div class="g4">
+  {% for a in site.data.firme %}<div class="au"><div class="mono">{{ a.sigla }}</div><h3>{{ a.nome }}</h3><small>{{ a.ruolo }}</small><p>{{ a.bio }}</p></div>{% endfor %}
+</div></div></section>
+
+<section class="band"><div class="wrap two">
+  <div><h2 class="big">Domande frequenti</h2><div>
+    {% for q in site.data.faq %}<details><summary>{{ q.domanda }}</summary><p>{{ q.risposta }}</p></details>{% endfor %}
+  </div></div>
+  <div id="lettori"><h2 class="big">Dicono i lettori</h2>
+    <form id="cf"><input id="cn" required placeholder="Il tuo nome" aria-label="Nome"><textarea id="ct" required placeholder="Scrivi un commento" aria-label="Commento"></textarea><button class="btn solid" type="submit">Pubblica</button></form>
+    <div id="cl">{% for c in site.data.commenti %}<div class="cm"><b>{{ c.nome }}</b><small>{{ c.data }}</small><p>{{ c.testo }}</p></div>{% endfor %}</div>
+  </div>
+</div></section>
+
+{% assign ab = site.data.about %}
+<section id="about"><div class="wrap about">
+  <div class="cover" style="--bg:#7a0b14;--fg:#efe3e1" role="img" aria-label="Spazio per la foto di {{ ab.autore }}"><b>{{ ab.autore }}</b></div>
+  <div><h2>{{ ab.titolo }}</h2>
+    {% for t in ab.paragrafi %}<p>{{ t }}</p>{% endfor %}
+    {% for s in ab.sezioni %}<h3>{{ s.titolo }}</h3><ul>{% for v in s.voci %}<li><b>{{ v.nome }}</b>{{ v.testo }}</li>{% endfor %}</ul>{% endfor %}
+  </div>
+</div></section>
+
+<script>window.POP={poll:{{ site.data.sondaggio.opzioni | jsonify }},quiz:{{ site.data.quiz | jsonify }}};</script>

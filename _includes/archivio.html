@@ -1,0 +1,6 @@
+<h2 class="sec" id="archt">{{ include.titolo }}</h2>
+<div id="list">
+{% for p in include.posts %}
+  <a class="row" href="{{ p.url | relative_url }}"><span class="who">{{ p.author }}</span><span><h3>{{ p.title }}</h3><p>{{ p.summary }}</p></span><span class="meta"><span class="cat">{{ p.category }}</span>{% include data_it.html d=p.date %}</span></a>
+{% endfor %}
+</div>

@@ -1,0 +1,2 @@
+{%- assign c = include.cover | default: site.data.palette[0] -%}
+<div class="cover" style="--bg:{{ c[0] }};--fg:{{ c[1] }}"{% if include.attrs %} {{ include.attrs }}{% endif %}><b>{{ include.title }}</b></div>

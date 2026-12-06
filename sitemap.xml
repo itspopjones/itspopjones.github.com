@@ -1,0 +1,12 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{ '/' | absolute_url }}</loc></url>
+  <url><loc>{{ '/libri/' | absolute_url }}</loc></url>
+  <url><loc>{{ '/film/' | absolute_url }}</loc></url>
+  <url><loc>{{ '/serie/' | absolute_url }}</loc></url>
+{% for p in site.posts %}  <url><loc>{{ p.url | absolute_url }}</loc><lastmod>{{ p.date | date_to_xmlschema }}</lastmod></url>
+{% endfor %}</urlset>

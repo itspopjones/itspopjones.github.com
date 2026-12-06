@@ -1,0 +1,21 @@
+titolo: About Me
+autore: Gabriel Jones
+paragrafi:
+- 'Mi chiamo Gabriel Jones e racconto la cultura pop che mi resta in testa: un libro letto di notte, un film rivisto tre volte, una serie finita troppo presto.'
+- 'Questo blog nasce per parlarne con calma. Niente voti a stelle e niente classifiche rigide: scrivo cosa mi ha colpito, cosa non mi ha convinto e a chi lo consiglierei.'
+- Tra qualche mese arriveranno anche i video su Instagram, TikTok e YouTube. Qui resta sempre la versione lunga.
+sezioni:
+- titolo: Cosa trovi qui
+  voci:
+  - nome: Libri
+    testo: romanzi, saggi e gialli, senza spoiler.
+  - nome: Film
+    testo: dalla sala al divano, anche i titoli meno noti.
+  - nome: Serie
+    testo: dalle miniserie alle stagioni infinite.
+- titolo: Come scrivo
+  voci:
+  - nome: Un post a settimana
+    testo: esce la domenica.
+  - nome: Senza spoiler
+    testo: se un dettaglio rovina la visione, non lo racconto.

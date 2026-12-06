@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<main><div class="wrap"><article class="art postpage">
+  <a class="back" href="{{ '/' | relative_url }}#archivio">&larr; Archivio</a><br>
+  <span class="pcat">{{ page.category }}, {% include data_it.html d=page.date %}</span>
+  <h1>{{ page.title }}</h1>
+  <div class="by">{{ page.author }}</div>
+  {{ content }}
+  <div class="vote"><button id="lkb" type="button" aria-pressed="false" data-key="{{ page.url }}">Mi piace</button></div>
+  <nav class="pn" aria-label="Altri articoli">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title }} &rarr;</a>{% endif %}
+  </nav>
+</article></div></main>

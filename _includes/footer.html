@@ -1,0 +1,8 @@
+{% assign home = '/' | relative_url %}
+<footer><div class="wrap">
+  <div><h4>{{ site.title }}</h4><p>{{ site.description }}.</p></div>
+  <div><h4>Leggi</h4><a href="{{ home }}#archivio">Archivio</a><a href="{{ home }}#classifiche">Classifiche</a><a href="{{ home }}#rubriche">Rubriche</a></div>
+  <div><h4>Seguimi</h4><a href="{{ home }}#video">Instagram</a><a href="{{ home }}#video">TikTok</a><a href="{{ home }}#video">YouTube</a></div>
+  <div><h4>Il blog</h4><a href="{{ home }}#about">About Me</a><a href="{{ home }}#firme">Le firme</a><a href="{{ home }}#sondaggio">Sondaggio e quiz</a><a href="{{ home }}#lettori">Commenti</a></div>
+  <p class="copy">&copy; {{ site.time | date: "%Y" }} {{ site.title }}. Sito d&rsquo;esempio: testi, titoli e commenti sono inventati.</p>
+</div></footer>

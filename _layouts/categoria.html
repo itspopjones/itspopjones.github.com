@@ -1,0 +1,9 @@
+---
+layout: default
+---
+{% assign elenco = site.categories[page.category] %}
+{% capture titolo %}Archivio: {{ page.category }}{% endcapture %}
+<section class="band" id="archivio"><div class="wrap grid">
+  <div>{% include archivio.html posts=elenco titolo=titolo %}</div>
+  <aside>{% include appena_usciti.html %}</aside>
+</div></section>

@@ -1,0 +1,6 @@
+<h2 class="sec">Appena usciti</h2>
+<ol class="just">
+{% for p in site.posts limit:5 %}
+  <li><div><a href="{{ p.url | relative_url }}">{{ p.title }}</a><small>{{ p.category }}, {% include data_it.html d=p.date %}</small></div></li>
+{% endfor %}
+</ol>

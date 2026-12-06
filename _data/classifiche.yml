@@ -1,0 +1,24 @@
+- nome: Libri
+  voci:
+  - titolo: Nove lettere dal mare
+    nota: Mireille Okafor
+  - titolo: Atlante dei posti che non esistono
+    nota: Paolo Ricci
+  - titolo: Il bibliotecario di Ostia
+    nota: Lucia Ferrante
+- nome: Film
+  voci:
+  - titolo: Il cinema dopo mezzanotte
+    nota: Regia di Anna Vitale
+  - titolo: Ultimo giro di giostra
+    nota: Regia di Marco Dell'Orto
+  - titolo: La casa sul canale
+    nota: Regia di Sofia Reni
+- nome: Serie
+  voci:
+  - titolo: La stagione che non finisce mai
+    nota: Prima stagione
+  - titolo: Dieci puntate di silenzio
+    nota: Miniserie
+  - titolo: Il club delle sette e mezza
+    nota: Seconda stagione
