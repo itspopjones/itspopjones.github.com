@@ -71,6 +71,7 @@ function login() {
   app.replaceChildren(h('div', { class: 'card' }, h('h1', {}, 'Accedi'),
     h('p', { class: 'muted' }, 'Entra con l\'email e la password del tuo utente Netlify Identity (quello invitato dall\'amministratore del sito).'),
     h('div', { class: 'row-actions' }, btn)));
+  ident.open('login'); // si apre da solo; il pulsante resta per riaprirlo se lo chiudi
 }
 
 /* ---------- editor generico per i file in _data ---------- */
