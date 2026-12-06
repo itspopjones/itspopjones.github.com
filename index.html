@@ -27,19 +27,19 @@ layout: default
 </div></section>
 
 <section id="classifiche"><div class="wrap"><h2 class="big">Classifiche di dicembre</h2><div class="g3 top3">
-  {% for s in site.data.classifiche %}<div><h3>{{ s.nome }}</h3><ol>{% for v in s.voci %}<li><span>{{ v.titolo }}<small>{{ v.nota }}</small></span></li>{% endfor %}</ol></div>{% endfor %}
+  {% for s in site.data.classifiche.items %}<div><h3>{{ s.nome }}</h3><ol>{% for v in s.voci %}<li><span>{{ v.titolo }}<small>{{ v.nota }}</small></span></li>{% endfor %}</ol></div>{% endfor %}
 </div></div></section>
 
 <section class="band" id="rubriche"><div class="wrap"><h2 class="big">Le rubriche</h2><div class="rub">
-  {% for r in site.data.rubriche %}<div><h3>{{ r.nome }}</h3><p>{{ r.testo }}</p></div>{% endfor %}
+  {% for r in site.data.rubriche.items %}<div><h3>{{ r.nome }}</h3><p>{{ r.testo }}</p></div>{% endfor %}
 </div></div></section>
 
 <section id="uscite"><div class="wrap"><h2 class="big">In uscita questa settimana</h2><table><tbody>
-  {% for o in site.data.uscite %}<tr><td>{{ o.data }}</td><td><b>{{ o.titolo }}</b><span>{{ o.nota }}</span></td><td>{{ o.categoria }}</td></tr>{% endfor %}
+  {% for o in site.data.uscite.items %}<tr><td>{{ o.data }}</td><td><b>{{ o.titolo }}</b><span>{{ o.nota }}</span></td><td>{{ o.categoria }}</td></tr>{% endfor %}
 </tbody></table></div></section>
 
 <section class="band" id="adesso"><div class="wrap"><h2 class="big">Sto leggendo e guardando</h2><div class="g3">
-  {% for n in site.data.ora %}<div class="nowc"><span class="c">{{ n.tipo }}</span><h3>{{ n.titolo }}</h3><small>{{ n.stato }}</small><div class="bar"><span style="width:{{ n.progresso }}%"></span></div></div>{% endfor %}
+  {% for n in site.data.ora.items %}<div class="nowc"><span class="c">{{ n.tipo }}</span><h3>{{ n.titolo }}</h3><small>{{ n.stato }}</small><div class="bar"><span style="width:{{ n.progresso }}%"></span></div></div>{% endfor %}
 </div></div></section>
 
 {% assign sc = site.data.scaffale %}
@@ -52,14 +52,14 @@ layout: default
 <section class="quote"><div class="wrap"><blockquote>&ldquo;{{ site.data.citazione.testo }}&rdquo;</blockquote><cite>{{ site.data.citazione.autore }}</cite></div></section>
 
 <section class="band" id="verdetti"><div class="wrap"><h2 class="big">Verdetti rapidi</h2><div class="g3">
-  {% for v in site.data.verdetti %}
+  {% for v in site.data.verdetti.items %}
   {% case v.giudizio %}{% when "Salta" %}{% assign tc = "k" %}{% when "Da recuperare" %}{% assign tc = "l" %}{% else %}{% assign tc = "" %}{% endcase %}
   <div class="vd"><span class="tg {{ tc }}">{{ v.giudizio }}</span><h3>{{ v.titolo }}</h3><small>{{ v.tipo }}</small><p>{{ v.testo }}</p></div>
   {% endfor %}
 </div></div></section>
 
 <section id="video"><div class="wrap"><h2 class="big">I video arrivano presto</h2><div class="vid">
-  {% for v in site.data.video %}<div><h3>{{ v.piattaforma }}</h3><p>{{ v.testo }}</p><em>Prossimamente</em></div>{% endfor %}
+  {% for v in site.data.video.items %}<div><h3>{{ v.piattaforma }}</h3><p>{{ v.testo }}</p><em>Prossimamente</em></div>{% endfor %}
 </div></div></section>
 
 <section class="band" id="sondaggio"><div class="wrap two">
@@ -68,16 +68,16 @@ layout: default
 </div></section>
 
 <section id="firme"><div class="wrap"><h2 class="big">Le firme</h2><div class="g4">
-  {% for a in site.data.firme %}<div class="au"><div class="mono">{{ a.sigla }}</div><h3>{{ a.nome }}</h3><small>{{ a.ruolo }}</small><p>{{ a.bio }}</p></div>{% endfor %}
+  {% for a in site.data.firme.items %}<div class="au"><div class="mono">{{ a.sigla }}</div><h3>{{ a.nome }}</h3><small>{{ a.ruolo }}</small><p>{{ a.bio }}</p></div>{% endfor %}
 </div></div></section>
 
 <section class="band"><div class="wrap two">
   <div><h2 class="big">Domande frequenti</h2><div>
-    {% for q in site.data.faq %}<details><summary>{{ q.domanda }}</summary><p>{{ q.risposta }}</p></details>{% endfor %}
+    {% for q in site.data.faq.items %}<details><summary>{{ q.domanda }}</summary><p>{{ q.risposta }}</p></details>{% endfor %}
   </div></div>
   <div id="lettori"><h2 class="big">Dicono i lettori</h2>
     <form id="cf"><input id="cn" required placeholder="Il tuo nome" aria-label="Nome"><textarea id="ct" required placeholder="Scrivi un commento" aria-label="Commento"></textarea><button class="btn solid" type="submit">Pubblica</button></form>
-    <div id="cl">{% for c in site.data.commenti %}<div class="cm"><b>{{ c.nome }}</b><small>{{ c.data }}</small><p>{{ c.testo }}</p></div>{% endfor %}</div>
+    <div id="cl">{% for c in site.data.commenti.items %}<div class="cm"><b>{{ c.nome }}</b><small>{{ c.data }}</small><p>{{ c.testo }}</p></div>{% endfor %}</div>
   </div>
 </div></section>
 
@@ -90,4 +90,4 @@ layout: default
   </div>
 </div></section>
 
-<script>window.POP={poll:{{ site.data.sondaggio.opzioni | jsonify }},quiz:{{ site.data.quiz | jsonify }}};</script>
+<script>window.POP={poll:{{ site.data.sondaggio.opzioni | jsonify }},quiz:{{ site.data.quiz.items | jsonify }}};</script>

@@ -26,5 +26,4 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
-  - netlify
   - netlify.toml

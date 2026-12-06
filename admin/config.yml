@@ -1,0 +1,253 @@
+backend:
+  name: git-gateway
+  branch: master        # cambia se il ramo del repository ha un altro nome
+
+locale: it
+site_url: /
+display_url: /
+media_folder: assets/img
+public_folder: /assets/img
+publish_mode: simple
+load_config_file: true
+
+collections:
+  - name: posts
+    label: Articoli
+    label_singular: Articolo
+    folder: _posts
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{date}} · {{title}} ({{category}})"
+    sortable_fields: [date, title, category]
+    fields:
+      - { label: Titolo, name: title, widget: string }
+      - { label: Data, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: Categoria, name: category, widget: select, options: [Libri, Film, Serie], default: Libri }
+      - { label: Autore, name: author, widget: string, default: Gabriel Jones }
+      - { label: Riassunto (compare nelle anteprime), name: summary, widget: text }
+      - label: Colori copertina (sfondo e secondo colore)
+        name: cover
+        widget: list
+        min: 2
+        max: 2
+        default: ["#7a0b14", "#efe3e1"]
+        field: { label: Colore, name: colore, widget: color }
+      - { label: Testo, name: body, widget: markdown }
+
+  - name: contenuti
+    label: Contenuti
+    files:
+      - name: classifiche
+        label: Classifiche
+        file: _data/classifiche.yml
+        fields:
+          - label: Classifiche
+            name: items
+            widget: list
+            summary: "{{fields.nome}}"
+            fields:
+              - { label: Nome, name: nome, widget: string }
+              - label: Voci
+                name: voci
+                widget: list
+                summary: "{{fields.titolo}}"
+                fields:
+                  - { label: Titolo, name: titolo, widget: string }
+                  - { label: Nota, name: nota, widget: string, required: false }
+
+      - name: rubriche
+        label: Rubriche
+        file: _data/rubriche.yml
+        fields:
+          - label: Rubriche
+            name: items
+            widget: list
+            summary: "{{fields.nome}}"
+            fields:
+              - { label: Nome, name: nome, widget: string }
+              - { label: Testo, name: testo, widget: text }
+
+      - name: uscite
+        label: Uscite della settimana
+        file: _data/uscite.yml
+        fields:
+          - label: Uscite
+            name: items
+            widget: list
+            summary: "{{fields.data}} · {{fields.titolo}}"
+            fields:
+              - { label: Data (es. Mar 3 dic), name: data, widget: string }
+              - { label: Titolo, name: titolo, widget: string }
+              - { label: Nota, name: nota, widget: string }
+              - { label: Categoria, name: categoria, widget: select, options: [Libri, Film, Serie] }
+
+      - name: ora
+        label: Sto leggendo e guardando
+        file: _data/ora.yml
+        fields:
+          - label: Elementi
+            name: items
+            widget: list
+            summary: "{{fields.tipo}} · {{fields.titolo}}"
+            fields:
+              - { label: Tipo, name: tipo, widget: select, options: [Libro, Film, Serie] }
+              - { label: Titolo, name: titolo, widget: string }
+              - { label: Stato, name: stato, widget: string }
+              - { label: Progresso (0-100), name: progresso, widget: number, value_type: int, min: 0, max: 100 }
+
+      - name: scaffale
+        label: Scaffale
+        file: _data/scaffale.yml
+        fields:
+          - { label: Obiettivo di letture, name: obiettivo, widget: number, value_type: int }
+          - { label: Libri letti, name: letti, widget: number, value_type: int }
+          - label: Titoli in copertina
+            name: titoli
+            widget: list
+            field: { label: Titolo, name: titolo, widget: string }
+
+      - name: verdetti
+        label: Verdetti rapidi
+        file: _data/verdetti.yml
+        fields:
+          - label: Verdetti
+            name: items
+            widget: list
+            summary: "{{fields.titolo}} · {{fields.giudizio}}"
+            fields:
+              - { label: Titolo, name: titolo, widget: string }
+              - { label: Tipo, name: tipo, widget: select, options: [Libri, Film, Serie] }
+              - { label: Giudizio, name: giudizio, widget: select, options: [Consigliato, Da recuperare, Salta] }
+              - { label: Testo, name: testo, widget: text }
+
+      - name: video
+        label: Video
+        file: _data/video.yml
+        fields:
+          - label: Piattaforme
+            name: items
+            widget: list
+            summary: "{{fields.piattaforma}}"
+            fields:
+              - { label: Piattaforma, name: piattaforma, widget: string }
+              - { label: Testo, name: testo, widget: text }
+
+      - name: sondaggio
+        label: Sondaggio
+        file: _data/sondaggio.yml
+        fields:
+          - { label: Domanda, name: domanda, widget: string }
+          - label: Opzioni
+            name: opzioni
+            widget: list
+            summary: "{{fields.testo}} ({{fields.voti}})"
+            fields:
+              - { label: Testo, name: testo, widget: string }
+              - { label: Voti, name: voti, widget: number, value_type: int, min: 0 }
+
+      - name: quiz
+        label: Quiz
+        file: _data/quiz.yml
+        fields:
+          - label: Domande
+            name: items
+            widget: list
+            summary: "{{fields.domanda}}"
+            fields:
+              - { label: Domanda, name: domanda, widget: string }
+              - label: Risposte
+                name: risposte
+                widget: list
+                field: { label: Risposta, name: risposta, widget: string }
+              - { label: Risposta corretta (0 = prima, 1 = seconda…), name: corretta, widget: number, value_type: int, min: 0 }
+
+      - name: firme
+        label: Le firme
+        file: _data/firme.yml
+        fields:
+          - label: Firme
+            name: items
+            widget: list
+            summary: "{{fields.nome}} · {{fields.ruolo}}"
+            fields:
+              - { label: Sigla, name: sigla, widget: string }
+              - { label: Nome, name: nome, widget: string }
+              - { label: Ruolo, name: ruolo, widget: string }
+              - { label: Bio, name: bio, widget: text }
+
+      - name: faq
+        label: Domande frequenti
+        file: _data/faq.yml
+        fields:
+          - label: Domande
+            name: items
+            widget: list
+            summary: "{{fields.domanda}}"
+            fields:
+              - { label: Domanda, name: domanda, widget: string }
+              - { label: Risposta, name: risposta, widget: text }
+
+      - name: commenti
+        label: Commenti
+        file: _data/commenti.yml
+        fields:
+          - label: Commenti
+            name: items
+            widget: list
+            summary: "{{fields.nome}} · {{fields.data}}"
+            fields:
+              - { label: Nome, name: nome, widget: string }
+              - { label: Data (es. 2 dicembre), name: data, widget: string }
+              - { label: Testo, name: testo, widget: text }
+
+      - name: citazione
+        label: Citazione
+        file: _data/citazione.yml
+        fields:
+          - { label: Testo, name: testo, widget: text }
+          - { label: Autore, name: autore, widget: string }
+
+      - name: about
+        label: About Me
+        file: _data/about.yml
+        fields:
+          - { label: Titolo, name: titolo, widget: string }
+          - { label: Autore, name: autore, widget: string }
+          - label: Paragrafi
+            name: paragrafi
+            widget: list
+            field: { label: Paragrafo, name: paragrafo, widget: text }
+          - label: Sezioni
+            name: sezioni
+            widget: list
+            summary: "{{fields.titolo}}"
+            fields:
+              - { label: Titolo, name: titolo, widget: string }
+              - label: Voci
+                name: voci
+                widget: list
+                summary: "{{fields.nome}}"
+                fields:
+                  - { label: Nome, name: nome, widget: string }
+                  - { label: Testo, name: testo, widget: string }
+
+  - name: impostazioni
+    label: Impostazioni
+    files:
+      - name: config
+        label: Impostazioni del sito
+        file: _config.yml
+        fields:
+          - { label: Titolo, name: title, widget: string }
+          - { label: Sottotitolo, name: description, widget: string }
+          - { label: "Indirizzo del sito (es. https://tuosito.netlify.app)", name: url, widget: string, required: false }
+          - { label: Avviso nella barra in alto, name: avviso, widget: string, required: false }
+          - label: Evento nella barra in alto
+            name: evento
+            widget: object
+            fields:
+              - { label: Nome, name: nome, widget: string }
+              - { label: Mese (1-12), name: mese, widget: number, value_type: int, min: 1, max: 12 }
+              - { label: Giorno, name: giorno, widget: number, value_type: int, min: 1, max: 31 }
