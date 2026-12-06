@@ -2,9 +2,7 @@
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');
-const KEY = 'popjones-admin';
-let cfg = null;
-try { cfg = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+const ident = window.netlifyIdentity;
 
 /* ---------- utilità DOM ---------- */
 const h = (tag, props = {}, ...kids) => {
@@ -35,17 +33,22 @@ const today = () => new Date().toLocaleDateString('sv-SE');
 
 /* ---------- chiamate alla funzione Netlify (che parla con GitHub) ---------- */
 const call = async (method, path, body) => {
+  const user = ident && ident.currentUser();
+  if (!user) throw new Error('Sessione scaduta: accedi di nuovo.');
+  let jwt;
+  try { jwt = await user.jwt(); } catch (e) { throw new Error('Sessione scaduta: accedi di nuovo.'); }
   let r;
   try {
     r = await fetch('/.netlify/functions/admin', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-admin-password': cfg.password },
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + jwt },
       body: JSON.stringify({ method, path, body })
     });
   } catch (e) { throw new Error('Impossibile contattare il server. Sei online?'); }
   let j = null; try { j = await r.json(); } catch (e) {}
   if (!r.ok) {
     const m = (j && j.message) || '';
+    if (r.status === 401) { setTimeout(() => ident.logout(), 1500); throw new Error(m || 'Sessione scaduta: accedi di nuovo.'); }
     throw new Error(r.status === 404 && !m ? 'Funzione admin non trovata: il sito va pubblicato su Netlify (non funziona in locale con jekyll serve).'
       : r.status === 409 || r.status === 422 ? `Conflitto: il file è cambiato o esiste già. Ricarica la pagina. ${m}`
       : m || `Errore ${r.status}`);
@@ -61,21 +64,13 @@ const loadYaml = async p => jsyaml.load((await getFile(p)).text);
 const dump = o => jsyaml.dump(o, { lineWidth: -1, noRefs: true });
 const DONE = 'Salvato su GitHub. Netlify aggiorna il sito in 1-2 minuti.';
 
-/* ---------- login ---------- */
+/* ---------- login (Netlify Identity) ---------- */
 function login() {
   $('#logout').hidden = true; $('#who').textContent = '';
-  const pw = h('input', { type: 'password', required: true, autocomplete: 'current-password', 'aria-label': 'Password' });
-  const btn = h('button', { type: 'submit' }, 'Entra');
-  const form = h('form', {
-    onsubmit: e => { e.preventDefault(); run(btn, async () => {
-      cfg = { password: pw.value };
-      try { await call('GET', 'contents/_config.yml'); } catch (err) { cfg = null; throw err; }
-      localStorage.setItem(KEY, JSON.stringify(cfg));
-      main();
-    }); }
-  }, h('label', {}, 'Password'), pw, h('div', { class: 'row-actions' }, btn));
+  const btn = h('button', { type: 'button', onclick: () => ident.open('login') }, 'Accedi');
   app.replaceChildren(h('div', { class: 'card' }, h('h1', {}, 'Accedi'),
-    h('p', { class: 'muted' }, 'Inserisci la password dell\'amministratore (quella impostata su Netlify).'), form));
+    h('p', { class: 'muted' }, 'Entra con l\'email e la password del tuo utente Netlify Identity (quello invitato dall\'amministratore del sito).'),
+    h('div', { class: 'row-actions' }, btn)));
 }
 
 /* ---------- editor generico per i file in _data ---------- */
@@ -226,7 +221,7 @@ async function configEditor(box) {
 
 /* ---------- shell ---------- */
 function main() {
-  $('#who').textContent = 'Amministratore'; $('#logout').hidden = false;
+  const u = ident.currentUser(); $('#who').textContent = (u && u.email) || ''; $('#logout').hidden = false;
   const box = h('div', { class: 'content' });
   const link = (key, t) => h('a', { role: 'button', tabindex: 0, 'data-k': key, onclick: () => go(key),
     onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(key); } } }, t);
@@ -249,7 +244,16 @@ function main() {
   go('posts');
 }
 
-$('#logout').onclick = () => { localStorage.removeItem(KEY); cfg = null; login(); };
+$('#logout').onclick = () => ident.logout();
 if (!window.jsyaml) app.replaceChildren(h('p', {}, 'Impossibile caricare la libreria YAML (js-yaml). Controlla la connessione e ricarica.'));
-else if (cfg && cfg.password) main(); else login();
+else if (!ident) app.replaceChildren(h('p', {}, 'Impossibile caricare Netlify Identity. Controlla la connessione e ricarica.'));
+else {
+  let started = false;
+  ident.on('init', user => { started = true; user ? main() : login(); });
+  ident.on('login', () => { ident.close(); main(); });
+  ident.on('logout', () => login());
+  ident.on('error', e => toast((e && e.message) || 'Errore di accesso.', true));
+  ident.init();
+  setTimeout(() => { if (!started) login(); }, 4000);
+}
 })();

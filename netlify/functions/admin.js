@@ -1,30 +1,32 @@
 // Funzione Netlify: unico punto che parla con GitHub. Il token non arriva mai al browser.
-const crypto = require('crypto');
-
 const ALLOWED = [
   /^contents\/_config\.yml$/,
   /^contents\/_posts$/,
   /^contents\/_posts\/[\w.-]+\.md$/,
   /^contents\/_data\/[\w.-]+\.yml$/
 ];
-const hash = s => crypto.createHash('sha256').update(String(s)).digest();
-const same = (a, b) => crypto.timingSafeEqual(hash(a), hash(b));
 const reply = (statusCode, obj) => ({
   statusCode,
   headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
   body: JSON.stringify(obj)
 });
 
-exports.handler = async event => {
+exports.handler = async (event, context) => {
   if (event.httpMethod !== 'POST') return reply(405, { message: 'Metodo non consentito.' });
 
-  const { ADMIN_PASSWORD, GITHUB_TOKEN, GITHUB_REPO } = process.env;
+  // Netlify verifica il token dell'utente Identity e lo mette in clientContext.user
+  const user = context.clientContext && context.clientContext.user;
+  if (!user) return reply(401, { message: 'Accesso richiesto: effettua il login.' });
+
+  // Facoltativo: se imposti ADMIN_ROLE, entrano solo gli utenti con quel ruolo (app_metadata.roles)
+  const role = process.env.ADMIN_ROLE;
+  const roles = (user.app_metadata && user.app_metadata.roles) || [];
+  if (role && !roles.includes(role)) return reply(403, { message: `Il tuo utente non ha il ruolo "${role}".` });
+
+  const { GITHUB_TOKEN, GITHUB_REPO } = process.env;
   const branch = process.env.GITHUB_BRANCH || 'master';
-  if (!ADMIN_PASSWORD || !GITHUB_TOKEN || !GITHUB_REPO) {
-    return reply(500, { message: 'Su Netlify mancano le variabili ADMIN_PASSWORD, GITHUB_TOKEN o GITHUB_REPO.' });
-  }
-  if (!same(event.headers['x-admin-password'] || '', ADMIN_PASSWORD)) {
-    return reply(401, { message: 'Password errata.' });
+  if (!GITHUB_TOKEN || !GITHUB_REPO) {
+    return reply(500, { message: 'Su Netlify mancano le variabili GITHUB_TOKEN o GITHUB_REPO.' });
   }
 
   let req;
@@ -46,7 +48,7 @@ exports.handler = async event => {
   if (method !== 'GET') {
     init.headers['Content-Type'] = 'application/json';
     init.body = JSON.stringify({
-      message: String((body && body.message) || 'Admin'),
+      message: String((body && body.message) || 'Admin') + ` (${user.email || 'utente'})`,
       content: body && body.content,
       sha: body && body.sha,
       branch
